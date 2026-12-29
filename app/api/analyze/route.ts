@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
 
     // Call OpenAI Vision API
     const response = await openai.chat.completions.create({
-      model: "gpt-4-turbo",
+      model: process.env.OPENAI_MODEL || "gpt-5.4-mini",
       messages: [
         {
           role: "user",
@@ -46,15 +46,15 @@ export async function POST(request: NextRequest) {
           ],
         },
       ],
-      max_tokens: 10,
-      temperature: 0.5,
+      max_completion_tokens: 100,
     });
 
     // Extract the answer from the response
     const answer = response.choices[0]?.message?.content?.trim().toLowerCase() || '';
     
     // Determine if the image contains pizza
-    const isPizza = answer.includes('yes');
+    if (!/^(yes|no)[.!]?$/.test(answer)) throw new Error('Unclear classification');
+    const isPizza = answer.startsWith('yes');
 
     return NextResponse.json({ 
       isPizza,
