@@ -432,6 +432,7 @@ export default function Home() {
               )}
             </div>
 
+            <p style={{ maxWidth: 340, textAlign: "center" }}>Use a sample image. Submitted photos are stored at public URLs.</p>
             <div
               style={{
                 marginTop: 16,
